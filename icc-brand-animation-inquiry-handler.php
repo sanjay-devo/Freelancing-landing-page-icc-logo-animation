@@ -1,0 +1,62 @@
+<?php
+/**
+ * ICC Brand Animation Inquiry handler
+ *
+ * Add this code using the WPCode plugin as a PHP snippet (Run Everywhere),
+ * or place it in a small site-specific plugin. Do not paste PHP into the HTML block.
+ * Uses wp_mail(), so your existing WordPress SMTP plugin/settings are reused.
+ */
+
+add_action('wp_ajax_nopriv_icc_brand_animation_inquiry', 'icc_brand_animation_inquiry_handler');
+add_action('wp_ajax_icc_brand_animation_inquiry', 'icc_brand_animation_inquiry_handler');
+
+function icc_brand_animation_inquiry_handler() {
+    // Honeypot: silently reject automated submissions.
+    if (!empty($_POST['website'])) {
+        wp_send_json_success(array('message' => 'Thank you. Your inquiry has been received.'));
+    }
+
+    // Basic rate limit per visitor IP.
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
+    $rate_key = 'icc_inquiry_' . md5($ip);
+    if (get_transient($rate_key)) {
+        wp_send_json_error(array('message' => 'Please wait a little before sending another inquiry.'), 429);
+    }
+
+    $name     = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
+    $company  = isset($_POST['company']) ? sanitize_text_field(wp_unslash($_POST['company'])) : '';
+    $email    = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+    $use_case = isset($_POST['use_case']) ? sanitize_text_field(wp_unslash($_POST['use_case'])) : '';
+    $message  = isset($_POST['message']) ? sanitize_textarea_field(wp_unslash($_POST['message'])) : '';
+
+    if (!$name || !$email || !is_email($email) || !$message) {
+        wp_send_json_error(array('message' => 'Please complete all required fields with a valid email address.'), 400);
+    }
+
+    $recipient = get_option('admin_email');
+    if (!$recipient || !is_email($recipient)) {
+        wp_send_json_error(array('message' => 'The website administrator email is not configured.'), 500);
+    }
+
+    $subject = 'New Brand Animation Inquiry — ' . $name;
+    $body = "A new inquiry was submitted through the India Cyber Cafe Brand Animation page.\n\n";
+    $body .= "Name: {$name}\n";
+    $body .= "Company / Brand: {$company}\n";
+    $body .= "Email: {$email}\n";
+    $body .= "Intended use: {$use_case}\n\n";
+    $body .= "Project details:\n{$message}\n";
+
+    $headers = array(
+        'Content-Type: text/plain; charset=UTF-8',
+        'Reply-To: ' . $name . ' <' . $email . '>'
+    );
+
+    $sent = wp_mail($recipient, $subject, $body, $headers);
+
+    if (!$sent) {
+        wp_send_json_error(array('message' => 'The email could not be sent. Please try again later.'), 500);
+    }
+
+    set_transient($rate_key, 1, 60);
+    wp_send_json_success(array('message' => 'Thank you. Your inquiry has been sent successfully.'));
+}
