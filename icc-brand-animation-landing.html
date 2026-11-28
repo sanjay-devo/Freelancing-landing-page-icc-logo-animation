@@ -37,13 +37,7 @@
     .hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:28px; }
     .preview { position:relative; max-width:760px; min-height:190px; margin:48px auto 0; padding:28px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:14px; }
     .preview:before { content:""; position:absolute; inset:0; opacity:.45; background-image:radial-gradient(#d9e0e8 .7px,transparent .7px); background-size:14px 14px; }
-    .preview-inner { position:relative; display:flex; align-items:center; gap:15px; animation:brandIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
-    .preview-symbol { width:58px; height:58px; display:grid; place-items:center; border:3px solid var(--primary); border-radius:50%; color:var(--primary-hover); font-size:18px; font-weight:800; animation:ringIn 1.3s ease both; }
-    .preview-wordmark { text-align:left; line-height:1.1; }
-    .preview-wordmark strong { display:block; color:var(--text); font-size:25px; letter-spacing:-1px; }
-    .preview-wordmark span { color:var(--muted); font-size:11px; letter-spacing:2px; }
-    @keyframes brandIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-    @keyframes ringIn { from { transform:rotate(-90deg) scale(.7); opacity:0; } to { transform:rotate(0) scale(1); opacity:1; } }
+    .preview-gif { position:relative; width:min(360px, 78vw); max-height:130px; object-fit:contain; }
     section { padding:66px 0; }
     .section-head { max-width:620px; margin:0 auto 30px; text-align:center; }
     .section-head h2 { margin:0 0 8px; font-size:clamp(26px,4vw,36px); letter-spacing:-1px; line-height:1.2; }
@@ -51,10 +45,15 @@
     .work-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
     .work-card { overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
     .work-visual { min-height:190px; display:grid; place-items:center; background:#fff; border-bottom:1px solid var(--border); }
-    .work-visual .sample-logo { display:flex; align-items:center; gap:12px; font-weight:800; font-size:25px; letter-spacing:-1px; }
-    .sample-orbit { width:52px; height:52px; display:grid; place-items:center; border:3px solid var(--primary); border-radius:50%; color:var(--primary-hover); animation:orbitPulse 2.4s ease-in-out infinite; }
-    .sample-green { color:#2f9a3a; }
-    @keyframes orbitPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); } }
+    .work-gif { display:block; width:min(360px, 82%); max-height:120px; object-fit:contain; }
+    .email-preview { width:min(100%, 440px); padding:15px 18px; background:#fff; border:1px solid var(--border); border-radius:8px; text-align:left; }
+    .email-subject { padding-bottom:9px; border-bottom:1px solid var(--border); }
+    .email-subject span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; }
+    .email-subject strong { font-size:13px; }
+    .email-body { padding-top:8px; font-size:12px; line-height:1.45; }
+    .email-body p { margin:6px 0; }
+    .email-logo { display:block; width:112px; height:48px; margin:4px auto 8px; object-fit:contain; }
+    .email-cta { display:inline-flex; margin-top:5px; padding:7px 12px; border-radius:5px; background:var(--primary); color:#fff; font-size:11px; font-weight:700; }
     .work-caption { padding:15px 17px; }
     .work-caption strong { display:block; font-size:14px; }
     .work-caption span { color:var(--muted); font-size:13px; }
@@ -132,10 +131,7 @@
           <a class="btn btn-secondary" href="#work">See examples</a>
         </div>
         <div class="preview" aria-label="Animated India Cyber Cafe logo sample">
-          <div class="preview-inner">
-            <div class="preview-symbol">ICC</div>
-            <div class="preview-wordmark"><strong>India Cyber Cafe</strong><span>BRAND ANIMATION</span></div>
-          </div>
+          <img class="preview-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="India Cyber Cafe animated logo">
         </div>
       </div>
     </section>
@@ -150,15 +146,23 @@
         <div class="work-grid">
           <article class="work-card">
             <div class="work-visual">
-              <div class="sample-logo"><span class="sample-orbit">A</span><span>YOUR BRAND</span></div>
+              <img class="work-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo">
             </div>
             <div class="work-caption"><strong>Logo reveal</strong><span>Clean motion for digital brand touchpoints</span></div>
           </article>
           <article class="work-card">
             <div class="work-visual">
-              <div class="sample-logo"><span class="sample-orbit sample-green">N</span><span>NEW IDENTITY</span></div>
+              <div class="email-preview">
+                <div class="email-subject"><span>Subject</span><strong>A little motion for your brand</strong></div>
+                <div class="email-body">
+                  <img class="email-logo" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo">
+                  <p>Hi Maya,</p>
+                  <p>Thanks for reaching out to India Cyber Cafe. We’re excited to help bring your logo to life, and our team will be in touch soon.</p>
+                  <a class="email-cta" href="#contact">Discuss your project</a>
+                </div>
+              </div>
             </div>
-            <div class="work-caption"><strong>Email-ready animation</strong><span>Lightweight GIF concept for email campaigns</span></div>
+            <div class="work-caption"><strong>Email campaign preview</strong><span>A warm welcome email with an animated logo</span></div>
           </article>
         </div>
       </div>
