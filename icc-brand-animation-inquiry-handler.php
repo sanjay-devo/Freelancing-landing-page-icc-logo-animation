@@ -48,7 +48,8 @@ function icc_brand_animation_inquiry_handler() {
 
     $headers = array(
         'Content-Type: text/plain; charset=UTF-8',
-        'Reply-To: ' . $name . ' <' . $email . '>'
+        'Reply-To: ' . $name . ' <' . $email . '>',
+        'Cc: indiacybercafe.com@gmail.com'
     );
 
     $sent = wp_mail($recipient, $subject, $body, $headers);
