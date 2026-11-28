@@ -4,134 +4,231 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8FAFC">
-  <meta name="description" content="Custom logo animations for websites and email marketing by India Cyber Cafe.">
-  <title>Logo Animation Studio | India Cyber Cafe</title>
+  <meta name="description" content="Give your brand a distinctive first impression with custom email logo GIFs, responsive website animations and original logo reveals by India Cyber Cafe.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="India Cyber Cafe">
+  <meta property="og:title" content="Custom Logo Animation | India Cyber Cafe">
+  <meta property="og:description" content="Custom logo GIFs for email and responsive HTML/CSS animation for websites, shaped around your brand.">
+  <meta property="og:url" content="https://www.indiacybercafe.com/">
+  <meta property="og:image" content="https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png">
+  <meta property="og:image:alt" content="India Cyber Cafe logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Custom Logo Animation | India Cyber Cafe</title>
   <style>
     :root {
       --primary:#FF9933; --primary-hover:#F58213; --bg:#F8FAFC;
       --card:#FFFFFF; --text:#172033; --muted:#64748B; --border:#E2E8F0;
       --success:#15803D; --error:#DC2626; --radius:10px;
       --font:Inter,Arial,sans-serif;
+      --content-width:1120px;
+      --section-space:72px;
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.6; }
     a { color:inherit; text-decoration:none; }
-    .container { width:min(1080px, calc(100% - 40px)); margin:0 auto; }
-    .site-header { height:72px; display:flex; align-items:center; border-bottom:1px solid var(--border); background:rgba(248,250,252,.96); }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.3px; }
-    .brand-mark { width:38px; height:38px; flex:none; object-fit:contain; }
-    .brand small { display:block; color:var(--muted); font-size:10px; line-height:1.2; font-weight:500; letter-spacing:.5px; }
-    .nav-link { color:var(--muted); font-size:14px; font-weight:600; }
-    .nav-link:hover { color:var(--text); }
-    .btn { display:inline-flex; justify-content:center; align-items:center; min-height:44px; padding:10px 18px; border:1px solid var(--primary); border-radius:var(--radius); background:var(--primary); color:#fff; font:600 14px var(--font); cursor:pointer; transition:background .18s ease,border-color .18s ease; }
+    button, input, select, textarea { font:inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:3px solid rgba(245,130,19,.65); outline-offset:3px; }
+    .container { width:min(var(--content-width), calc(100% - 48px)); margin:0 auto; }
+    .site-header { position:sticky; top:0; z-index:10; border-bottom:1px solid var(--border); background:var(--bg); }
+    .nav { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; min-width:0; align-items:center; gap:10px; font-size:28px; font-weight:700; }
+    .brand-mark { display:block; width:66px; height:66px; flex:none; object-fit:contain; }
+    .brand small { display:block; color:var(--muted); font-size:10px; line-height:1.2; font-weight:500; }
+    .footer-links a:hover { color:var(--text); }
+    .btn { display:inline-flex; justify-content:center; align-items:center; min-height:46px; padding:10px 18px; border:1px solid var(--primary); border-radius:var(--radius); background:var(--primary); color:var(--text); font:600 14px var(--font); cursor:pointer; transition:background .18s ease,border-color .18s ease; }
     .btn:hover { background:var(--primary-hover); border-color:var(--primary-hover); }
-    .btn:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline:3px solid rgba(255,153,51,.28); outline-offset:2px; }
+    .nav > .btn { min-height:42px; padding-top:8px; padding-bottom:8px; }
     .btn-secondary { background:#fff; color:var(--text); border-color:var(--border); }
-    .btn-secondary:hover { background:#fff7ed; border-color:var(--primary); }
-    .hero { padding:86px 0 70px; text-align:center; }
-    .eyebrow { margin:0 0 14px; color:var(--primary-hover); font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
-    h1 { max-width:760px; margin:0 auto 18px; font-size:clamp(38px,6vw,64px); line-height:1.08; letter-spacing:-2.4px; font-weight:750; }
-    .hero-copy { max-width:620px; margin:0 auto; color:var(--muted); font-size:17px; }
-    .hero-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:28px; }
-    .preview { position:relative; max-width:760px; min-height:190px; margin:48px auto 0; padding:28px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:14px; }
-    .preview:before { content:""; position:absolute; inset:0; opacity:.45; background-image:radial-gradient(#d9e0e8 .7px,transparent .7px); background-size:14px 14px; }
-    .preview-gif { position:relative; width:min(360px, 78vw); max-height:130px; object-fit:contain; }
-    section { padding:66px 0; }
-    .section-head { max-width:620px; margin:0 auto 30px; text-align:center; }
-    .section-head h2 { margin:0 0 8px; font-size:clamp(26px,4vw,36px); letter-spacing:-1px; line-height:1.2; }
+    .btn-secondary:hover { background:#fff; border-color:var(--primary); }
+    section { padding:var(--section-space) 0; scroll-margin-top:88px; }
+    .hero { padding:52px 0 76px; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:48px; }
+    .eyebrow { margin:0 0 12px; color:var(--text); font-size:12px; font-weight:700; text-transform:uppercase; }
+    h1 { max-width:590px; margin:0 0 18px; font-size:56px; line-height:1.08; font-weight:750; }
+    .hero-copy { max-width:540px; margin:0; color:var(--muted); font-size:18px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .hero-visual { min-width:0; display:grid; place-items:center; }
+    .hero-gif { display:block; width:100%; max-width:520px; height:auto; aspect-ratio:480 / 188; object-fit:contain; }
+    .section-head { max-width:680px; margin:0 0 30px; }
+    .section-head h2 { margin:0 0 8px; font-size:36px; line-height:1.2; font-weight:700; }
     .section-head p { margin:0; color:var(--muted); }
-    .work-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-    .work-card { overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
-    .work-visual { min-height:190px; display:grid; place-items:center; background:#fff; border-bottom:1px solid var(--border); }
-    .work-gif { display:block; width:min(360px, 82%); max-height:120px; object-fit:contain; }
-    .email-preview { width:min(100%, 440px); padding:15px 18px; background:#fff; border:1px solid var(--border); border-radius:8px; text-align:left; }
-    .email-subject { padding-bottom:9px; border-bottom:1px solid var(--border); }
-    .email-subject span { display:block; color:var(--muted); font-size:10px; text-transform:uppercase; }
-    .email-subject strong { font-size:13px; }
-    .email-body { padding-top:8px; font-size:12px; line-height:1.45; }
-    .email-body p { margin:6px 0; }
-    .email-logo { display:block; width:112px; height:48px; margin:4px auto 8px; object-fit:contain; }
-    .email-cta { display:inline-flex; margin-top:5px; padding:7px 12px; border-radius:5px; background:var(--primary); color:#fff; font-size:11px; font-weight:700; }
-    .work-caption { padding:15px 17px; }
-    .work-caption strong { display:block; font-size:14px; }
-    .work-caption span { color:var(--muted); font-size:13px; }
-    .service-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .showcase-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+    .showcase-card { min-width:0; overflow:hidden; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
+    .motion-stage { min-height:220px; display:grid; place-items:center; overflow:hidden; background:#fff; border-bottom:1px solid var(--border); }
+    .wordmark-demo { display:flex; align-items:center; gap:12px; animation:wordmarkReveal 2.8s ease-in-out infinite alternate; }
+    .wordmark-chip { width:48px; height:48px; display:grid; place-items:center; border:2px solid var(--primary); border-radius:50%; color:var(--text); font-size:13px; font-weight:800; }
+    .wordmark-name { font-size:20px; font-weight:700; }
+    .orbit-demo { position:relative; width:92px; height:92px; display:grid; place-items:center; }
+    .orbit-center { position:relative; z-index:1; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:var(--bg); color:var(--text); font-size:13px; font-weight:700; }
+    .orbit-ring { position:absolute; inset:0; border:2px solid var(--primary); border-radius:50%; animation:orbitTurn 3.5s linear infinite; }
+    .orbit-ring::after { position:absolute; top:8px; left:8px; width:12px; height:12px; border-radius:50%; background:var(--primary-hover); content:""; }
+    .line-demo { text-align:center; animation:lineReveal 2.4s ease-in-out infinite alternate; }
+    .line-demo strong { display:block; font-size:24px; line-height:1.2; }
+    .line-demo span { display:block; width:52px; height:3px; margin:12px auto 0; background:var(--primary); transform-origin:left; animation:lineGrow 2.4s ease-in-out infinite alternate; }
+    @keyframes wordmarkReveal { from { opacity:.45; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes orbitTurn { to { transform:rotate(360deg); } }
+    @keyframes lineReveal { from { opacity:.45; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes lineGrow { from { transform:scaleX(.25); } to { transform:scaleX(1); } }
+    .showcase-card.is-paused .motion-stage *, .showcase-card.is-paused .motion-stage *::before { animation-play-state:paused!important; }
+    .showcase-card.is-playing .motion-stage *, .showcase-card.is-playing .motion-stage *::before { animation-play-state:running!important; }
+    .showcase-info { padding:16px; }
+    .showcase-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .showcase-info h3 { margin:0; font-size:16px; line-height:1.35; }
+    .showcase-label { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+    .motion-control { min-width:70px; min-height:40px; padding:7px 12px; border:1px solid var(--border); border-radius:7px; background:#fff; color:var(--text); font-size:13px; font-weight:600; cursor:pointer; }
+    .motion-control:hover { border-color:var(--primary); }
+    .email-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; gap:48px; }
+    .mail-window { overflow:hidden; background:#fff; border:1px solid var(--border); border-radius:var(--radius); }
+    .mail-meta { padding:18px 20px; border-bottom:1px solid var(--border); }
+    .mail-meta p { display:grid; grid-template-columns:68px minmax(0,1fr); gap:10px; margin:0 0 5px; font-size:13px; overflow-wrap:anywhere; }
+    .mail-meta p:last-child { margin-bottom:0; }
+    .mail-meta span, .mail-asset-label { color:var(--muted); }
+    .mail-brand-preview { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px 20px 8px; }
+    .mail-asset { min-width:0; min-height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:10px; border:1px solid var(--border); border-radius:7px; }
+    .mail-asset-label { align-self:flex-start; font-size:11px; }
+    .mail-gif { display:block; width:min(100%,180px); height:auto; aspect-ratio:480 / 188; object-fit:contain; }
+    .mail-static { display:block; width:64px; height:64px; object-fit:contain; }
+    .mail-body { padding:10px 20px 22px; font-size:14px; }
+    .mail-body p { margin:0 0 12px; }
+    .email-cta { display:inline-flex; align-items:center; min-height:40px; padding:8px 14px; border-radius:6px; background:var(--primary); color:var(--text); font-size:13px; font-weight:700; }
+    .compatibility { margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
+    .compatibility h3 { margin:0 0 6px; font-size:15px; }
+    .compatibility p { margin:0; color:var(--muted); font-size:13px; }
+    .service-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
     .service { padding:22px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
-    .service h3 { margin:0 0 7px; font-size:16px; }
+    .service h3 { margin:0 0 7px; font-size:17px; }
     .service p { margin:0; color:var(--muted); font-size:14px; }
-    .compat { padding:26px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
-    .compat h3 { margin:0 0 8px; font-size:18px; }
-    .compat p { margin:0; color:var(--muted); }
-    .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; counter-reset:step; }
-    .step { padding:18px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
-    .step:before { counter-increment:step; content:"0" counter(step); display:block; margin-bottom:14px; color:var(--primary-hover); font-size:13px; font-weight:700; }
-    .step strong { font-size:14px; }
-    .contact-wrap { display:grid; grid-template-columns:.85fr 1.15fr; gap:24px; align-items:start; }
-    .contact-copy h2 { margin:0 0 10px; font-size:34px; line-height:1.15; letter-spacing:-1px; }
-    .contact-copy p { margin:0 0 18px; color:var(--muted); }
+    .pricing-row { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .pricing-row h3 { margin:0 0 4px; font-size:20px; }
+    .pricing-row p { max-width:650px; margin:0; color:var(--muted); }
+    .quote-label { flex:none; padding-left:12px; border-left:3px solid var(--primary); color:var(--text); font-size:18px; font-weight:700; }
+    .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; counter-reset:step; }
+    .step { padding-top:14px; border-top:2px solid var(--primary); }
+    .step::before { counter-increment:step; content:"0" counter(step); display:block; margin-bottom:10px; color:var(--primary-hover); font-size:13px; font-weight:700; }
+    .step strong { display:block; margin-bottom:4px; font-size:15px; }
+    .step p { margin:0; color:var(--muted); font-size:13px; }
+    .faq-list { border-top:1px solid var(--border); }
+    .faq-list details { border-bottom:1px solid var(--border); }
+    .faq-list summary { position:relative; padding:18px 36px 18px 0; font-size:16px; font-weight:600; cursor:pointer; list-style:none; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { position:absolute; top:17px; right:6px; content:"+"; color:var(--primary-hover); font-size:22px; line-height:1; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list details p { max-width:780px; margin:0; padding:0 32px 18px 0; color:var(--muted); font-size:14px; }
+    .contact-wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:48px; align-items:start; }
+    .contact-copy h2 { max-width:430px; margin:0 0 10px; font-size:38px; line-height:1.15; }
+    .contact-copy > p:not(.eyebrow) { max-width:440px; margin:0 0 18px; color:var(--muted); }
     .contact-details { color:var(--muted); font-size:14px; }
-    .contact-details a { color:var(--text); font-weight:600; }
+    .contact-details a { color:var(--text); font-weight:600; text-decoration:underline; text-underline-offset:3px; }
     .form-card { padding:24px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
-    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .field { display:flex; flex-direction:column; gap:6px; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .field { min-width:0; display:flex; flex-direction:column; gap:6px; }
     .field.full { grid-column:1/-1; }
     label { font-size:13px; font-weight:600; }
-    input, textarea { width:100%; padding:12px 13px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--text); font:14px var(--font); }
-    input::placeholder, textarea::placeholder { color:#94A3B8; }
-    input:focus, textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(255,153,51,.12); }
+    input, select, textarea { width:100%; min-height:46px; padding:11px 12px; border:1px solid var(--border); border-radius:7px; background:#fff; color:var(--text); font-size:14px; }
+    input::placeholder, textarea::placeholder { color:#64748B; opacity:.8; }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--primary-hover); box-shadow:0 0 0 3px rgba(255,153,51,.16); }
+    input[type="file"] { min-height:48px; padding:8px; }
+    input[type="file"]::file-selector-button { min-height:30px; margin-right:10px; padding:4px 10px; border:1px solid var(--border); border-radius:5px; background:var(--bg); color:var(--text); font:600 12px var(--font); cursor:pointer; }
     textarea { min-height:112px; resize:vertical; }
-    .form-note { margin:10px 0 0; color:var(--muted); font-size:12px; }
+    .field-hint { margin:0; color:var(--muted); font-size:12px; }
+    .form-note { margin:12px 0 0; color:var(--muted); font-size:12px; }
     .form-status { min-height:22px; margin:10px 0 0; font-size:13px; }
     .form-status.success { color:var(--success); }
     .form-status.error { color:var(--error); }
     .hp { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
-    footer { padding:24px 0; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
-    .footer-inner { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    @media (max-width:700px) {
-      .container { width:min(100% - 30px, 560px); }
-      .site-header { height:64px; }
-      .nav-link { display:none; }
-      .hero { padding:64px 0 48px; }
-      h1 { letter-spacing:-1.5px; }
-      .hero-copy { font-size:15px; }
-      .preview { min-height:150px; margin-top:34px; padding:20px; }
-      section { padding:48px 0; }
-      .work-grid, .service-list, .steps, .contact-wrap { grid-template-columns:1fr; }
-      .work-visual { min-height:160px; }
-      .contact-copy h2 { font-size:30px; }
-      .form-card { padding:18px; }
+    footer { padding:28px 0; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-brand { color:var(--text); font-weight:600; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:22px; }
+    .footer-links a { text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:980px) {
+      :root { --section-space:60px; }
+      .hero-grid, .email-layout { gap:32px; }
+      h1 { font-size:48px; }
+      .showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .showcase-card:last-child { grid-column:1/-1; }
+      .showcase-card:last-child .motion-stage { min-height:190px; }
+      .service-list { grid-template-columns:1fr 1fr; }
+      .service:last-child { grid-column:1/-1; }
+      .contact-wrap { gap:30px; }
     }
-    @media (max-width:420px) { .form-grid { grid-template-columns:1fr; } .field.full { grid-column:auto; } }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }
+    @media (max-width:720px) {
+      :root { --section-space:50px; }
+      .container { width:min(100% - 32px, 560px); }
+      .nav { min-height:64px; flex-wrap:nowrap; gap:8px; padding:8px 0; }
+      .brand { flex:1 1 auto; font-size:18px; }
+      .brand-mark { width:48px; height:48px; }
+      .brand small { font-size:9px; }
+      .nav > .btn { flex:none; min-height:40px; padding:7px 11px; font-size:12px; white-space:nowrap; }
+      .hero { padding:40px 0 48px; }
+      .hero-grid, .email-layout { grid-template-columns:1fr; gap:28px; }
+      .hero-copy { font-size:16px; }
+      h1 { max-width:520px; font-size:42px; }
+      .hero-visual { grid-row:1; }
+      .hero-gif { max-width:460px; }
+      .section-head h2 { font-size:30px; }
+      .showcase-grid { grid-template-columns:1fr; gap:14px; }
+      .showcase-card:last-child { grid-column:auto; }
+      .showcase-card:last-child .motion-stage { min-height:220px; }
+      .service-list, .steps { grid-template-columns:1fr; gap:14px; }
+      .service:last-child { grid-column:auto; }
+      .pricing-row { align-items:flex-start; flex-direction:column; gap:12px; }
+      .contact-wrap { grid-template-columns:1fr; gap:24px; }
+      .contact-copy h2 { font-size:32px; }
+      .form-card { padding:20px; }
+    }
+    @media (max-width:420px) {
+      .container { width:calc(100% - 28px); }
+      .brand { font-size:16px; }
+      .brand-mark { width:42px; height:42px; }
+      .brand span:last-child { line-height:1.25; }
+      .brand small { font-size:8px; white-space:nowrap; }
+      .nav > .btn { padding-right:8px; padding-left:8px; font-size:11px; }
+      h1 { font-size:36px; }
+      .hero-actions { align-items:stretch; flex-direction:column; }
+      .hero-actions .btn { width:100%; }
+      .mail-brand-preview { gap:8px; padding-right:12px; padding-left:12px; }
+      .mail-meta, .mail-body { padding-right:14px; padding-left:14px; }
+      .mail-meta p { grid-template-columns:56px minmax(0,1fr); font-size:12px; }
+      .form-card { padding:16px; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full { grid-column:auto; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms!important; }
+      .motion-stage * { animation-play-state:paused; }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#top" aria-label="India Cyber Cafe home">
-        <img class="brand-mark" src="https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png" alt="India Cyber Cafe logo">
-        <span>India Cyber Cafe<small>BRAND ANIMATION STUDIO</small></span>
+        <img class="brand-mark" src="https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png" alt="India Cyber Cafe logo" width="500" height="500" decoding="async">
+        <span>India Cyber Cafe<small>BRAND ANIMATIONS MAKER</small></span>
       </a>
-      <a class="nav-link" href="#work">Work</a>
-      <a class="nav-link" href="#services">Services</a>
       <a class="btn" href="#contact">Start a project</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Custom logo animation</p>
-        <h1>Make your logo<br>make an impression.</h1>
-        <p class="hero-copy">Thoughtful logo animations for brands that want to stand out — on websites, in email campaigns and across digital touchpoints.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#contact">Discuss your project</a>
-          <a class="btn btn-secondary" href="#work">See examples</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Email and website logo animation</p>
+          <h1>Give your brand a more memorable first hello.</h1>
+          <p class="hero-copy">Custom logo GIFs for email and responsive HTML/CSS animation for websites, shaped around the identity you already have.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Discuss your project</a>
+            <a class="btn btn-secondary" href="#work">Explore motion studies</a>
+          </div>
         </div>
-        <div class="preview" aria-label="Animated India Cyber Cafe logo sample">
-          <img class="preview-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="India Cyber Cafe animated logo">
+        <div class="hero-visual">
+          <img class="hero-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="India Cyber Cafe logo animation in orange, white and dark lettering" width="480" height="188" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -139,31 +236,65 @@
     <section id="work">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Selected work</p>
-          <h2>Small details. Stronger identity.</h2>
-          <p>A preview of the motion direction we can create for your brand.</p>
+          <p class="eyebrow">Portfolio directions</p>
+          <h2>Three ways to bring a logo into motion.</h2>
+          <p>Original motion studies, shown as directions rather than client projects.</p>
         </div>
-        <div class="work-grid">
-          <article class="work-card">
-            <div class="work-visual">
-              <img class="work-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo">
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="motion-stage" aria-label="Wordmark reveal motion preview">
+              <div class="wordmark-demo" aria-hidden="true"><span class="wordmark-chip">ICC</span><span class="wordmark-name">Your brand</span></div>
             </div>
-            <div class="work-caption"><strong>Logo reveal</strong><span>Clean motion for digital brand touchpoints</span></div>
-          </article>
-          <article class="work-card">
-            <div class="work-visual">
-              <div class="email-preview">
-                <div class="email-subject"><span>Subject</span><strong>A little motion for your brand</strong></div>
-                <div class="email-body">
-                  <img class="email-logo" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo">
-                  <p>Hi Maya,</p>
-                  <p>Thanks for reaching out to India Cyber Cafe. We’re excited to help bring your logo to life, and our team will be in touch soon.</p>
-                  <a class="email-cta" href="#contact">Discuss your project</a>
-                </div>
-              </div>
+            <div class="showcase-info">
+              <div class="showcase-title-row"><div><h3>Wordmark reveal</h3><span class="showcase-label">Motion study 01 · Reveal</span></div><button class="motion-control" type="button" data-motion-toggle aria-label="Pause Wordmark reveal animation" aria-pressed="false">Pause</button></div>
             </div>
-            <div class="work-caption"><strong>Email campaign preview</strong><span>A warm welcome email with an animated logo</span></div>
           </article>
+          <article class="showcase-card">
+            <div class="motion-stage" aria-label="Orbiting mark motion preview">
+              <div class="orbit-demo" aria-hidden="true"><span class="orbit-center">LOGO</span><span class="orbit-ring"></span></div>
+            </div>
+            <div class="showcase-info">
+              <div class="showcase-title-row"><div><h3>Orbiting mark</h3><span class="showcase-label">Motion study 02 · Loop</span></div><button class="motion-control" type="button" data-motion-toggle aria-label="Pause Orbiting mark animation" aria-pressed="false">Pause</button></div>
+            </div>
+          </article>
+          <article class="showcase-card">
+            <div class="motion-stage" aria-label="Line reveal motion preview">
+              <div class="line-demo" aria-hidden="true"><strong>Your logo</strong><span></span></div>
+            </div>
+            <div class="showcase-info">
+              <div class="showcase-title-row"><div><h3>Line-by-line reveal</h3><span class="showcase-label">Motion study 03 · Build</span></div><button class="motion-control" type="button" data-motion-toggle aria-label="Pause Line-by-line reveal animation" aria-pressed="false">Pause</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="email-showcase">
+      <div class="container email-layout">
+        <div class="mail-window" aria-label="Sample professional email template">
+          <div class="mail-meta">
+            <p><span>From</span><strong>India Cyber Cafe</strong></p>
+            <p><span>To</span><span>you@company.com</span></p>
+            <p><span>Subject</span><strong>Your logo, in motion</strong></p>
+          </div>
+          <div class="mail-brand-preview">
+            <div class="mail-asset"><span class="mail-asset-label">Animated GIF</span><img class="mail-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo email preview" width="480" height="188" loading="lazy" decoding="async"></div>
+            <div class="mail-asset"><span class="mail-asset-label">Static fallback</span><img class="mail-static" src="https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png" alt="Static India Cyber Cafe logo fallback" width="500" height="500" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="mail-body">
+            <p>Hi there,</p>
+            <p>Your logo is often the first hello. We create thoughtful motion for your email campaigns and website, shaped around your brand.</p>
+            <a class="email-cta" href="#contact">Talk about your logo</a>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Email showcase</p>
+          <h2>Made to feel at home in the inbox.</h2>
+          <p class="hero-copy">A compact email layout with an animated logo preview and a static image fallback, followed by a short brand message.</p>
+          <div class="compatibility">
+            <h3>Choose the right motion for each channel</h3>
+            <p>Email: use an animated GIF and include a static fallback; some clients may show only the first frame or disable animation. Website: use responsive HTML/CSS animation. CSS animation support varies across email clients, so it is not used as the email format.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -171,22 +302,27 @@
     <section id="services">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">What we create</p>
-          <h2>Animation made for where your brand lives.</h2>
+          <p class="eyebrow">Services</p>
+          <h2>Motion designed for your brand and its destination.</h2>
         </div>
         <div class="service-list">
-          <article class="service"><h3>Email logo GIFs</h3><p>Optimized animated logos for newsletters, welcome emails and promotional campaigns.</p></article>
-          <article class="service"><h3>Website animations</h3><p>Custom logo reveals and motion elements for websites and landing pages.</p></article>
-          <article class="service"><h3>Custom brand reveals</h3><p>A distinctive animation direction shaped around your logo and brand identity.</p></article>
+          <article class="service"><h3>Email Logo GIF</h3><p>Optimized animated logo GIFs with a static fallback for newsletters, welcome emails and campaigns.</p></article>
+          <article class="service"><h3>Website Logo Animation</h3><p>Responsive HTML/CSS logo motion for websites and landing pages.</p></article>
+          <article class="service"><h3>Custom Brand Reveal</h3><p>A considered motion direction built around your existing logo and brand identity.</p></article>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="pricing">
       <div class="container">
-        <div class="compat">
-          <h3>Designed for email. Built for web.</h3>
-          <p>We can deliver optimized GIF files for email campaigns and web-ready animation files for websites. Email clients vary in animation support, so GIFs include a first-frame fallback for clients that do not animate them.</p>
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2>Scoped around what you need.</h2>
+          <p>Each logo, placement and delivery requirement is different. Share your brief for a tailored estimate.</p>
+        </div>
+        <div class="pricing-row">
+          <div><h3>Custom quote</h3><p>Tell us which service you need, where the animation will appear and any delivery requirements.</p></div>
+          <a class="btn" href="#contact">Request a quote</a>
         </div>
       </div>
     </section>
@@ -194,14 +330,30 @@
     <section>
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2>A simple four-step process.</h2>
+          <p class="eyebrow">Process</p>
+          <h2>Four steps from brief to delivery.</h2>
         </div>
         <div class="steps">
-          <div class="step"><strong>Share your logo</strong></div>
-          <div class="step"><strong>Discuss the style</strong></div>
-          <div class="step"><strong>Review the preview</strong></div>
-          <div class="step"><strong>Receive final files</strong></div>
+          <div class="step"><strong>Share your logo</strong><p>Send your logo and intended use.</p></div>
+          <div class="step"><strong>Choose a direction</strong><p>Agree on a motion style and scope.</p></div>
+          <div class="step"><strong>Review a preview</strong><p>Check the motion before final export.</p></div>
+          <div class="step"><strong>Receive your files</strong><p>Get the agreed web or email formats.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQs</p>
+          <h2>Useful details before we begin.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>What files can you provide for email?</summary><p>An optimized animated GIF and a static fallback image can be prepared for your email template. Email client support varies, so some recipients may see only the static frame.</p></details>
+          <details><summary>How is website animation different?</summary><p>Website motion can use responsive HTML and CSS. It is built separately from the email GIF because email clients do not consistently support website-style animation.</p></details>
+          <details><summary>Do I need to provide a finished logo?</summary><p>Share the best-quality logo file you have, along with any brand colors or usage guidance. We can discuss the available assets before confirming scope.</p></details>
+          <details><summary>How much does a logo animation cost?</summary><p>Every project is scoped individually. Share your intended use and deliverables to receive a custom quote.</p></details>
+          <details><summary>Can I request changes after the preview?</summary><p>Yes. The review step is where you can share feedback on the proposed motion before final files are prepared. The revision scope is agreed as part of your quote.</p></details>
         </div>
       </div>
     </section>
@@ -210,11 +362,11 @@
       <div class="container contact-wrap">
         <div class="contact-copy">
           <p class="eyebrow">Start a project</p>
-          <h2>Let's bring your logo to life.</h2>
-          <p>Tell us a little about your brand and where you want to use the animation. We'll get back to you.</p>
+          <h2>Let’s find the right motion for your logo.</h2>
+          <p>Tell us about your brand, the intended format and where you want to use the animation.</p>
           <div class="contact-details">
             <div>India Cyber Cafe</div>
-            <div><a href="https://www.indiacybercafe.com/" target="_blank" rel="noopener">indiacybercafe.com</a></div>
+            <div><a href="https://www.indiacybercafe.com/" target="_blank" rel="noopener noreferrer">indiacybercafe.com</a></div>
           </div>
         </div>
 
@@ -229,9 +381,34 @@
                 <label for="iccCompany">Company / Brand</label>
                 <input id="iccCompany" name="company" type="text" autocomplete="organization" placeholder="Brand name" maxlength="120">
               </div>
+              <div class="field">
+                <label for="iccProjectType">Project type *</label>
+                <select id="iccProjectType" name="project_type" required>
+                  <option value="" disabled selected>Select a service</option>
+                  <option value="email-logo-gif">Email Logo GIF</option>
+                  <option value="website-logo-animation">Website Logo Animation</option>
+                  <option value="custom-brand-reveal">Custom Brand Reveal</option>
+                  <option value="multiple">More than one</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="iccFormat">Preferred output format *</label>
+                <select id="iccFormat" name="output_format" required>
+                  <option value="" disabled selected>Select a format</option>
+                  <option value="gif">GIF for email</option>
+                  <option value="html-css">HTML/CSS for website</option>
+                  <option value="both">Both</option>
+                  <option value="unsure">Not sure yet</option>
+                </select>
+              </div>
               <div class="field full">
                 <label for="iccEmail">Business email *</label>
                 <input id="iccEmail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="160">
+              </div>
+              <div class="field full">
+                <label for="iccLogoFile">Logo file (optional)</label>
+                <input id="iccLogoFile" name="logo_file" type="file" accept=".png,.jpg,.jpeg,.svg,.pdf,image/png,image/jpeg,image/svg+xml,application/pdf">
+                <p class="field-hint">PNG, JPG, SVG or PDF.</p>
               </div>
               <div class="field full">
                 <label for="iccUse">Where will you use the animation?</label>
@@ -249,7 +426,7 @@
                 <button class="btn" id="iccSubmit" type="submit">Send inquiry</button>
               </div>
             </div>
-            <p class="form-note">Your details will only be used to respond to this inquiry.</p>
+            <p class="form-note">Your details will only be used to respond to this inquiry. File upload handling depends on the existing form endpoint.</p>
             <p class="form-status" id="iccFormStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -259,10 +436,40 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© <span id="iccYear"></span> India Cyber Cafe</span>
-      <span>Custom logo animation for web and email.</span>
+      <span class="footer-brand">© <span id="iccYear"></span> India Cyber Cafe</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="https://www.indiacybercafe.com/" target="_blank" rel="noopener noreferrer">Website</a>
+        <a href="https://www.instagram.com/indiacybercafe/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      document.querySelectorAll("[data-motion-toggle]").forEach(function (button) {
+        var card = button.closest(".showcase-card");
+
+        if (reducedMotion) {
+          card.classList.add("is-paused");
+          button.textContent = "Play";
+          button.setAttribute("aria-label", "Play " + card.querySelector("h3").textContent + " animation");
+          button.setAttribute("aria-pressed", "true");
+        }
+
+        button.addEventListener("click", function () {
+          var isPaused = card.classList.toggle("is-paused");
+          card.classList.toggle("is-playing", !isPaused);
+          button.textContent = isPaused ? "Play" : "Pause";
+          button.setAttribute("aria-label", (isPaused ? "Play " : "Pause ") + card.querySelector("h3").textContent + " animation");
+          button.setAttribute("aria-pressed", String(isPaused));
+        });
+      });
+    })();
+  </script>
 
   <script>
     (function () {
