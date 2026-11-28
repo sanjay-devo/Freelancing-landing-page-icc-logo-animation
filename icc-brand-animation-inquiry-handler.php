@@ -26,6 +26,8 @@ function icc_brand_animation_inquiry_handler() {
     $name     = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
     $company  = isset($_POST['company']) ? sanitize_text_field(wp_unslash($_POST['company'])) : '';
     $email    = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+    $project_type = isset($_POST['project_type']) ? sanitize_text_field(wp_unslash($_POST['project_type'])) : '';
+    $output_format = isset($_POST['output_format']) ? sanitize_text_field(wp_unslash($_POST['output_format'])) : '';
     $use_case = isset($_POST['use_case']) ? sanitize_text_field(wp_unslash($_POST['use_case'])) : '';
     $message  = isset($_POST['message']) ? sanitize_textarea_field(wp_unslash($_POST['message'])) : '';
 
@@ -38,12 +40,37 @@ function icc_brand_animation_inquiry_handler() {
         wp_send_json_error(array('message' => 'The website administrator email is not configured.'), 500);
     }
 
+    $attachments = array();
+    $upload = isset($_FILES['logo_file']) ? $_FILES['logo_file'] : null;
+    if ($upload && $upload['error'] !== UPLOAD_ERR_NO_FILE) {
+        if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] > 10 * MB_IN_BYTES) {
+            wp_send_json_error(array('message' => 'The logo file could not be uploaded or exceeds the 10 MB limit.'), 400);
+        }
+
+        $allowed_mimes = array(
+            'png'  => 'image/png',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'svg'  => 'image/svg+xml',
+            'pdf'  => 'application/pdf',
+        );
+        $filetype = wp_check_filetype_and_ext($upload['tmp_name'], $upload['name'], $allowed_mimes);
+        if (empty($filetype['ext']) || empty($filetype['type'])) {
+            wp_send_json_error(array('message' => 'Please attach a PNG, JPG, SVG, or PDF logo file.'), 400);
+        }
+
+        $attachments[] = $upload['tmp_name'];
+    }
+
     $subject = 'New Brand Animation Inquiry — ' . $name;
     $body = "A new inquiry was submitted through the India Cyber Cafe Brand Animation page.\n\n";
     $body .= "Name: {$name}\n";
     $body .= "Company / Brand: {$company}\n";
     $body .= "Email: {$email}\n";
+    $body .= "Project type: {$project_type}\n";
+    $body .= "Preferred output format: {$output_format}\n";
     $body .= "Intended use: {$use_case}\n\n";
+    $body .= "Logo file: " . ($attachments ? sanitize_file_name($upload['name']) : 'Not attached') . "\n\n";
     $body .= "Project details:\n{$message}\n";
 
     $headers = array(
@@ -52,7 +79,7 @@ function icc_brand_animation_inquiry_handler() {
         'Cc: indiacybercafe.com@gmail.com'
     );
 
-    $sent = wp_mail($recipient, $subject, $body, $headers);
+    $sent = wp_mail($recipient, $subject, $body, $headers, $attachments);
 
     if (!$sent) {
         wp_send_json_error(array('message' => 'The email could not be sent. Please try again later.'), 500);
