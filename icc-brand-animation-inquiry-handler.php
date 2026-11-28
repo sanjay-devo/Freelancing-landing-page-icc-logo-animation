@@ -59,7 +59,20 @@ function icc_brand_animation_inquiry_handler() {
             wp_send_json_error(array('message' => 'Please attach a PNG, JPG, SVG, or PDF logo file.'), 400);
         }
 
-        $attachments[] = $upload['tmp_name'];
+        $temp_file = wp_tempnam();
+        $safe_name = sanitize_file_name(pathinfo($upload['name'], PATHINFO_FILENAME));
+        $attachment_path = $temp_file ? $temp_file . '-' . ($safe_name ? $safe_name : 'logo') . '.' . $filetype['ext'] : '';
+        if (!$temp_file || !rename($temp_file, $attachment_path) || !copy($upload['tmp_name'], $attachment_path)) {
+            if ($temp_file && file_exists($temp_file)) {
+                unlink($temp_file);
+            }
+            if ($attachment_path && file_exists($attachment_path)) {
+                unlink($attachment_path);
+            }
+            wp_send_json_error(array('message' => 'The logo file could not be prepared for email.'), 500);
+        }
+
+        $attachments[] = $attachment_path;
     }
 
     $subject = 'New Brand Animation Inquiry — ' . $name;
@@ -80,6 +93,11 @@ function icc_brand_animation_inquiry_handler() {
     );
 
     $sent = wp_mail($recipient, $subject, $body, $headers, $attachments);
+    foreach ($attachments as $attachment) {
+        if (file_exists($attachment)) {
+            unlink($attachment);
+        }
+    }
 
     if (!$sent) {
         wp_send_json_error(array('message' => 'The email could not be sent. Please try again later.'), 500);
