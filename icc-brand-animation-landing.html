@@ -81,18 +81,41 @@
     .motion-control:hover { border-color:var(--primary); }
     .email-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; gap:48px; }
     .mail-window { overflow:hidden; background:#fff; border:1px solid var(--border); border-radius:var(--radius); }
+    .email-template-toggle { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:14px 20px; color:#172033; background:#fff; font-size:14px; font-weight:700; cursor:pointer; list-style:none; }
+    .email-template-toggle::-webkit-details-marker { display:none; }
+    .email-template-toggle::after { content:""; width:7px; height:7px; border-right:2px solid #2563EB; border-bottom:2px solid #2563EB; transform:rotate(45deg); transition:transform .18s ease; }
+    details[open] > .email-template-toggle { border-bottom:1px solid var(--border); }
+    details[open] > .email-template-toggle::after { transform:rotate(225deg); }
     .mail-meta { padding:18px 20px; border-bottom:1px solid var(--border); }
     .mail-meta p { display:grid; grid-template-columns:68px minmax(0,1fr); gap:10px; margin:0 0 5px; font-size:13px; overflow-wrap:anywhere; }
     .mail-meta p:last-child { margin-bottom:0; }
     .mail-meta span, .mail-asset-label { color:var(--muted); }
-    .mail-brand-preview { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px 20px 8px; }
-    .mail-asset { min-width:0; min-height:110px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:10px; border:1px solid var(--border); border-radius:7px; }
-    .mail-asset-label { align-self:flex-start; font-size:11px; }
-    .mail-gif { display:block; width:min(100%,180px); height:auto; aspect-ratio:480 / 188; object-fit:contain; }
-    .mail-static { display:block; width:64px; height:64px; object-fit:contain; }
-    .mail-body { padding:10px 20px 22px; font-size:14px; }
-    .mail-body p { margin:0 0 12px; }
-    .email-cta { display:inline-flex; align-items:center; min-height:40px; padding:8px 14px; border-radius:6px; background:var(--primary); color:var(--text); font-size:13px; font-weight:700; }
+    .mail-brand-preview { display:flex; justify-content:flex-start; align-items:center; min-height:128px; padding:18px 24px 12px; background:#fff; border-bottom:1px solid #EEF2F7; }
+    .mail-brand-preview img { display:block; width:min(100%,360px); height:auto; aspect-ratio:960 / 378; object-fit:contain; }
+    .mail-body { padding:24px 24px 26px; background:#fff; color:#1F2937; font-size:14px; }
+    .settlement-heading { margin:0 0 8px; color:#172033; font-size:24px; line-height:1.25; }
+    .settlement-intro { margin:0 0 20px; color:#64748B; }
+    .settlement-details { display:grid; grid-template-columns:minmax(0,1fr); margin:0 0 22px; border-top:1px solid #EEF2F7; }
+    .settlement-detail { display:grid; grid-template-columns:minmax(96px,.43fr) minmax(0,.57fr); gap:8px; align-items:start; margin:0; padding:9px 0; border-bottom:1px solid #EEF2F7; }
+    .settlement-detail dt { color:#64748B; font-weight:500; }
+    .settlement-detail dd { margin:0; color:#172033; font-weight:700; text-align:right; overflow-wrap:anywhere; font-size:12px; }
+    .breakup-title { margin:0 0 10px; color:#172033; font-size:16px; }
+    .settlement-table-wrap { width:100%; }
+    .settlement-table { width:100%; border-collapse:collapse; table-layout:fixed; color:#172033; font-size:12px; }
+    .settlement-table th, .settlement-table td { padding:8px 2px; border-top:1px solid #EEF2F7; border-bottom:1px solid #EEF2F7; text-align:right; vertical-align:middle; overflow-wrap:anywhere; }
+    .settlement-table th:first-child, .settlement-table td:first-child { width:24%; text-align:left; }
+    .settlement-table th:nth-child(2), .settlement-table td:nth-child(2) { width:13%; }
+    .settlement-table th:nth-child(3), .settlement-table td:nth-child(3) { width:16%; }
+    .settlement-table th:nth-child(4), .settlement-table td:nth-child(4) { width:12%; }
+    .settlement-table th:nth-child(5), .settlement-table td:nth-child(5) { width:12%; }
+    .settlement-table th:last-child, .settlement-table td:last-child { width:23%; }
+    .settlement-table th { background:#F8FAFC; color:#64748B; font-size:8.5px; font-weight:700; }
+    .settlement-table td { font-weight:600; }
+    .total-settlement { display:flex; align-items:flex-start; flex-direction:column; padding:12px 14px; border-radius:7px; background:#F1F5FF; border-left:4px solid #2563EB; color:#172033; font-weight:700; }
+    .total-settlement span { display:block; font-size:14px; }
+    .email-cta { display:flex; width:100%; min-height:46px; align-items:center; justify-content:center; margin-top:12px; padding:11px 14px; border-radius:6px; background:#2563EB; color:#fff; font-size:14px; font-weight:700; text-align:center; }
+    .email-cta:hover { background:#1D4ED8; }
+    .settlement-footer { margin:18px 0 0; color:#64748B; font-size:11px; text-align:center; }
     .compatibility { margin-top:16px; padding-top:16px; border-top:1px solid var(--border); }
     .compatibility h3 { margin:0 0 6px; font-size:15px; }
     .compatibility p { margin:0; color:var(--muted); font-size:13px; }
@@ -191,9 +214,11 @@
       h1 { font-size:36px; }
       .hero-actions { align-items:stretch; flex-direction:column; }
       .hero-actions .btn { width:100%; }
-      .mail-brand-preview { gap:8px; padding-right:12px; padding-left:12px; }
+      .mail-brand-preview { min-height:96px; padding:12px 16px 8px; }
       .mail-meta, .mail-body { padding-right:14px; padding-left:14px; }
       .mail-meta p { grid-template-columns:56px minmax(0,1fr); font-size:12px; }
+      .settlement-heading { font-size:22px; }
+      .mail-body { padding:20px 16px 22px; }
       .form-card { padding:16px; }
       .form-grid { grid-template-columns:1fr; }
       .field.full { grid-column:auto; }
@@ -208,6 +233,8 @@
     .motion-feature-stage { width:100%; aspect-ratio:960/378; min-height:0; display:grid; place-items:center; overflow:hidden; }
     .motion-feature-gif { display:block; width:100%; max-width:820px; height:auto; aspect-ratio:960/378; object-fit:contain; }
     .motion-title { margin:0 0 16px; color:var(--primary-hover); text-align:center; font-size:24px; line-height:1.2; letter-spacing:.08em; }
+    #work { padding-bottom:8px; }
+    #email-showcase { padding-top:8px; }
   </style>
 </head>
 <body>
@@ -254,26 +281,64 @@
     </section>
 
     <section id="email-showcase">
-      <div class="container">
-        <h3 class="motion-title">EMAIL TEMPLATE</h3>
-      </div>
       <div class="container email-layout">
-        <div class="mail-window" aria-label="Sample professional email template">
+        <details class="mail-window" aria-label="Sample professional email template">
+          <summary class="email-template-toggle">Email template</summary>
           <div class="mail-meta">
             <p><span>From</span><strong>India Cyber Cafe</strong></p>
             <p><span>To</span><span>you@company.com</span></p>
             <p><span>Subject</span><strong>Your logo, in motion</strong></p>
           </div>
           <div class="mail-brand-preview">
-            <div class="mail-asset"><span class="mail-asset-label">Animated GIF</span><img class="mail-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/icc_logo_animation.gif" alt="Animated India Cyber Cafe logo email preview" width="480" height="188" loading="lazy" decoding="async"></div>
-            <div class="mail-asset"><span class="mail-asset-label">Static fallback</span><img class="mail-static" src="https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png" alt="Static India Cyber Cafe logo fallback" width="500" height="500" loading="lazy" decoding="async"></div>
+            <img src="https://indiacybercafe.com/wp-content/uploads/2026/11/Razorpay_logo_animation.gif" alt="Razorpay logo animation" width="960" height="378" loading="lazy" decoding="async">
           </div>
           <div class="mail-body">
-            <p>Hi there,</p>
-            <p>Your logo is often the first hello. We create thoughtful motion for your email campaigns and website, shaped around your brand.</p>
-            <a class="email-cta" href="#contact">Talk about your logo</a>
+            <h2 class="settlement-heading">Settlement Report</h2>
+            <p class="settlement-intro">Your settlement has been successfully processed. Below are your settlement details.</p>
+
+            <dl class="settlement-details">
+              <div class="settlement-detail"><dt>Settlement ID</dt><dd>U1AQfPuDFtbmkw</dd></div>
+              <div class="settlement-detail"><dt>Processed On</dt><dd>Tuesday November 17 14:46:53 2025</dd></div>
+              <div class="settlement-detail"><dt>Amount Settled</dt><dd>₹ 347.00</dd></div>
+              <div class="settlement-detail"><dt>UTR</dt><dd>CB0162423993</dd></div>
+              <div class="settlement-detail"><dt>Account No</dt><dd>XXXX-XXXX-1362</dd></div>
+            </dl>
+
+            <h3 class="breakup-title">Breakup for Settlement</h3>
+            <div class="settlement-table-wrap">
+              <table class="settlement-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Fee</th>
+                    <th scope="col">Tax</th>
+                    <th scope="col">Settled amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Payment(DOM)</td>
+                    <td>Credit</td>
+                    <td>347.00</td>
+                    <td>0.00</td>
+                    <td>0.00</td>
+                    <td>347.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="total-settlement">
+              <span>Total settled amount:</span>
+              <span>₹ 347.00</span>
+            </div>
+
+            <a class="email-cta" href="#contact">View Settlement on dashboard</a>
+            <p class="settlement-footer">If you have any issue with the service from Razorpay, please raise your request here.</p>
           </div>
-        </div>
+        </details>
         <div>
           <p class="eyebrow">Email showcase</p>
           <h2>Made to feel at home in the inbox.</h2>
