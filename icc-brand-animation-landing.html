@@ -162,10 +162,9 @@
     .form-status.error { color:var(--error); }
     .hp { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
     footer { padding:28px 0; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
-    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-inner { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; text-align:center; }
     .footer-brand { color:var(--text); font-weight:600; }
-    .footer-links { display:flex; flex-wrap:wrap; gap:22px; }
-    .footer-links a { text-decoration:underline; text-underline-offset:3px; }
+    .footer-links { width:100%; display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:22px; text-align:center; }
     @media (max-width:980px) {
       :root { --section-space:60px; }
       .hero-grid, .email-layout { gap:32px; }
@@ -222,7 +221,8 @@
       .form-card { padding:16px; }
       .form-grid { grid-template-columns:1fr; }
       .field.full { grid-column:auto; }
-      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-inner { align-items:center; flex-direction:column; text-align:center; }
+      .footer-links { justify-content:center; }
     }
     @media (prefers-reduced-motion:reduce) {
       html { scroll-behavior:auto; }
@@ -481,24 +481,6 @@
             <p class="form-note">Your details will only be used to respond to this inquiry. File upload handling depends on the existing form endpoint.</p>
             <p class="form-status" id="iccFormStatus" role="status" aria-live="polite"></p>
           </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="featured-motion">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Featured motion</p>
-          <h2>Polished examples from our portfolio.</h2>
-        </div>
-        <div class="showcase-grid">
-          <article class="showcase-card">
-            <div class="motion-stage" aria-label="Razorpay logo animation preview">
-              <div class="motion-feature-stage" aria-hidden="true">
-                <img class="motion-feature-gif" src="https://indiacybercafe.com/wp-content/uploads/2026/11/Razorpay_logo_animation.gif" alt="Razorpay logo animation" width="960" height="378" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
